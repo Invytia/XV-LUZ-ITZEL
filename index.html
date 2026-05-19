@@ -52,41 +52,25 @@
             border: 1px solid var(--rosa-pantone);
         }
 
-        /* --- ANIMACIONES GLOBALES --- */
-        .butterfly-img {
-            position: absolute; pointer-events: none; z-index: 20;
-            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
-            animation: aleteo 0.5s ease-in-out infinite alternate;
+        /* --- CARRUSEL DESLIZABLE (SWIPE/DRAG) --- */
+        .gallery-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
         }
-        @keyframes aleteo { from { transform: scaleX(1) rotate(0deg); } to { transform: scaleX(0.7) rotate(5deg); } }
-        .floating-bg { animation: moveSlow 25s linear infinite; opacity: 0.5; }
-        @keyframes moveSlow {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            50% { transform: translate(15vw, -10vh) rotate(10deg); }
-            100% { transform: translate(0, 0) rotate(0deg); }
-        }
-
-        /* --- CARRUSEL INFINITO DE FOTOS --- */
-        .gallery-slider {
-            width: 100%; overflow: hidden; white-space: nowrap; position: relative; padding: 2rem 0;
-        }
-        .gallery-track {
-            display: inline-block;
-            animation: scrollGallery 30s linear infinite;
-        }
-        .gallery-track img {
-            height: 350px; width: 250px; object-fit: cover; display: inline-block;
-            margin: 0 10px; border-radius: 1.5rem;
-            box-shadow: 0 10px 20px -5px rgba(94, 44, 58, 0.2);
-            transition: transform 0.3s ease;
-        }
-        .gallery-track img:hover { transform: scale(1.03); }
-        @keyframes scrollGallery {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+        .gallery-container::-webkit-scrollbar { display: none; }
+        .gallery-container { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .gallery-item {
+            flex: 0 0 280px;
+            scroll-snap-align: start;
+            user-select: none;
+            -webkit-user-drag: none;
         }
 
-        /* --- EFECTO BRILLOS --- */
+        /* --- EFECTO BRILLOS REFINADOS --- */
         .sparkle-glow { animation: pulseSparkle 2s infinite ease-in-out alternate; }
         @keyframes pulseSparkle {
             0% { transform: scale(0.6) rotate(0deg); opacity: 0.2; }
@@ -113,15 +97,10 @@
         
         <svg class="absolute text-white/60 sparkle-glow" style="top: 15%; left: 10%; width: 28px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
         <svg class="absolute text-pink-400/30 sparkle-glow" style="top: 25%; right: 15%; width: 40px; animation-delay: -1s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
-        
-        <img src="assets/mariposa.png" class="absolute pointer-events-none select-none opacity-[0.20]" style="top: 5%; left: -6%; width: 280px; transform: rotate(18deg);">
-        <img src="assets/mariposa.png" class="absolute pointer-events-none select-none opacity-[0.15]" style="bottom: 8%; right: -5%; width: 340px; transform: rotate(-22deg);">
 
         <div id="envelope-wrapper">
             <div id="envelope">
                 <div id="flap"></div>
-                <img src="assets/mariposa.png" class="butterfly-img" style="top: -20px; left: -20px; width: 50px; animation-delay: -1s; z-index: 3;">
-                <img src="assets/mariposa.png" class="butterfly-img" style="bottom: -10px; right: 15px; width: 45px; animation-delay: -2s; z-index: 3;">
                 
                 <div class="envelope-content">
                     <p class="font-cursive text-2xl text-[var(--rosa-fuerte)]">Mis XV Años</p>
@@ -139,9 +118,6 @@
         <section class="relative h-[95vh] w-full flex items-end justify-center pb-12 -mt-[15px] overflow-hidden">
             <img src="assets/hero.jpg" alt="Luz Itzel" class="absolute inset-0 w-full h-full object-cover">
             
-            <img src="assets/mariposa.png" class="butterfly-img floating-bg" style="top:15%; left:5%; width:60px;">
-            <img src="assets/mariposa.png" class="butterfly-img floating-bg" style="top:35%; right:12%; width:45px; animation-delay:-3s;">
-
             <div class="absolute inset-0 bg-gradient-to-t from-[var(--rosa-satinado)] via-[var(--rosa-satinado)]/40 to-transparent/10"></div>
             <div class="relative text-center drop-shadow-md">
                 <p class="font-cursive text-4xl md:text-5xl text-[var(--rosa-texto)] font-bold">Mis XV Años</p>
@@ -150,8 +126,6 @@
         </section>
 
         <section class="py-16 bg-gradient-to-b from-[var(--rosa-satinado)] to-[var(--rosa-claro)] text-center pb-16 relative overflow-hidden">
-            <img src="assets/mariposa.png" class="absolute pointer-events-none opacity-[0.20] select-none" style="top: 15px; left: 20px; width: 65px; transform: rotate(-15deg); z-index: 1;">
-            
             <div id="countdown" class="flex justify-center gap-3 md:gap-8 px-4 relative z-10">
                 <div class="flex flex-col items-center justify-center bg-white border border-pink-200/60 shadow-[0_8px_20px_rgba(94,44,58,0.05)] rounded-2xl w-20 h-24 md:w-24 md:h-28">
                     <span id="days" class="font-name text-3xl md:text-4xl text-[var(--rosa-texto)] font-bold">00</span>
@@ -190,7 +164,6 @@
         </section>
 
         <section class="py-20 text-center bg-gradient-to-b from-white via-[var(--rosa-pantone)]/30 to-white relative overflow-hidden">
-            <img src="assets/mariposa.png" class="absolute pointer-events-none opacity-[0.16]" style="top: -30px; right: 5%; width: 160px; transform: rotate(-15deg);">
             <h2 class="font-name text-4xl md:text-6xl text-[var(--rosa-texto)] font-bold tracking-[0.2em] relative z-10 drop-shadow-sm uppercase">30 de Mayo</h2>
             <p class="font-name text-2xl text-[var(--rosa-texto)] mt-4 tracking-[0.1em] relative z-10">2026</p>
         </section>
@@ -199,7 +172,7 @@
             <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
                 
                 <div class="bg-[var(--rosa-claro)] rounded-[3rem] overflow-hidden shadow-xl border border-pink-100 anim-fade-up">
-                    <img src="assets/iglesia.jpg" alt="Iglesia" class="w-full h-56 object-cover">
+                    <img src="assets/iglesia.jpg" alt="Iglesia" class="w-full h-56 object-cover select-none pointer-events-none">
                     <div class="p-8 text-center">
                         <h2 class="font-name text-3xl text-[var(--rosa-texto)] mb-1">Ceremonia Religiosa</h2>
                         <h3 class="text-[var(--rosa-fuerte)] font-bold tracking-widest text-lg mb-4">6:00 PM</h3>
@@ -214,7 +187,7 @@
                 </div>
 
                 <div class="bg-[var(--rosa-claro)] rounded-[3rem] overflow-hidden shadow-xl border border-pink-100 anim-fade-up" style="transition-delay: 0.2s;">
-                    <img src="assets/salon.jpg" alt="Recepción" class="w-full h-56 object-cover">
+                    <img src="assets/salon.jpg" alt="Recepción" class="w-full h-56 object-cover select-none pointer-events-none">
                     <div class="p-8 text-center">
                         <h2 class="font-name text-3xl text-[var(--rosa-texto)] mb-1">Recepción</h2>
                         <h3 class="text-[var(--rosa-fuerte)] font-bold tracking-widest text-lg mb-4">7:30 PM</h3>
@@ -232,24 +205,29 @@
         </section>
 
         <section class="py-20 bg-[var(--rosa-satinado)] relative overflow-hidden">
-            <div class="text-center mb-8">
+            <div class="text-center mb-6">
                 <h2 class="font-cursive text-5xl text-[var(--rosa-texto)]">Mis Momentos</h2>
+                <p class="text-[9px] uppercase tracking-widest text-[var(--rosa-fuerte)] mt-1 font-semibold opacity-80">Desliza para ver más</p>
             </div>
             
-            <div class="gallery-slider">
-                <div class="gallery-track">
-                    <img src="assets/galeria1.jpg" alt="Foto 1">
-                    <img src="assets/galeria2.jpg" alt="Foto 2">
-                    <img src="assets/galeria3.jpg" alt="Foto 3">
-                    <img src="assets/galeria4.jpg" alt="Foto 4">
-                    <img src="assets/galeria5.jpg" alt="Foto 5">
-                    <img src="assets/galeria6.jpg" alt="Foto 6">
-                    <img src="assets/galeria1.jpg" alt="Foto 1">
-                    <img src="assets/galeria2.jpg" alt="Foto 2">
-                    <img src="assets/galeria3.jpg" alt="Foto 3">
-                    <img src="assets/galeria4.jpg" alt="Foto 4">
-                    <img src="assets/galeria5.jpg" alt="Foto 5">
-                    <img src="assets/galeria6.jpg" alt="Foto 6">
+            <div class="gallery-container cursor-grab active:cursor-grabbing px-6 gap-6 py-4" id="gallery-slider">
+                <div class="gallery-item">
+                    <img src="assets/galeria1.jpg" alt="Momento 1" class="h-[380px] w-[280px] object-cover rounded-[2rem] shadow-lg pointer-events-none">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/galeria2.jpg" alt="Momento 2" class="h-[380px] w-[280px] object-cover rounded-[2rem] shadow-lg pointer-events-none">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/galeria3.jpg" alt="Momento 3" class="h-[380px] w-[280px] object-cover rounded-[2rem] shadow-lg pointer-events-none">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/galeria4.jpg" alt="Momento 4" class="h-[380px] w-[280px] object-cover rounded-[2rem] shadow-lg pointer-events-none">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/galeria5.jpg" alt="Momento 5" class="h-[380px] w-[280px] object-cover rounded-[2rem] shadow-lg pointer-events-none">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/galeria6.jpg" alt="Momento 6" class="h-[380px] w-[280px] object-cover rounded-[2rem] shadow-lg pointer-events-none">
                 </div>
             </div>
         </section>
@@ -264,8 +242,6 @@
         </section>
 
         <section class="py-18 px-8 text-center bg-gradient-to-b from-white via-[var(--rosa-pastel-rico)] to-[var(--rosa-claro)] border-t border-pink-100 relative overflow-hidden anim-fade-up">
-            <img src="assets/mariposa.png" class="absolute pointer-events-none opacity-[0.14]" style="top: 15px; right: -15px; width: 170px; transform: rotate(-10deg);">
-            
             <div class="relative z-10 py-16">
                 <svg class="w-12 h-12 mx-auto mb-4 text-[var(--rosa-fuerte)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
@@ -312,20 +288,19 @@
             document.getElementById('btn-abrir').style.display = 'none';
             audio.play().catch(e => console.log("Audio deferred"));
             document.getElementById('music-control').style.display = 'flex';
-            
-            for (let i = 0; i < 20; i++) { crearMariposaExplosion(); }
 
             setTimeout(() => {
                 document.getElementById('opening-overlay').style.opacity = '0';
                 document.getElementById('main-content').classList.remove('hidden');
                 initObserver();
+                initDraggableSlider(); // Activa soporte para arrastrar con mouse
                 setTimeout(() => {
                     document.getElementById('opening-overlay').style.display = 'none';
                     document.getElementById('main-content').classList.add('show-content');
                     document.body.style.overflowY = 'auto';
                     startCountdown();
                 }, 1000);
-            }, 2500);
+            }, 1500);
         }
 
         function initObserver() {
@@ -337,6 +312,35 @@
                 });
             }, { threshold: 0.1 });
             document.querySelectorAll('.anim-fade-up').forEach(el => observer.observe(el));
+        }
+
+        /* --- SCRIPT JS PARA CONTROL DE ARRASTRE DEL CARRUSEL --- */
+        function initDraggableSlider() {
+            const slider = document.getElementById('gallery-slider');
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            slider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+                slider.style.scrollBehavior = 'auto'; // Remueve transición temporal al arrastrar
+            });
+            slider.addEventListener('mouseleave', () => {
+                isDown = false;
+            });
+            slider.addEventListener('mouseup', () => {
+                isDown = false;
+                slider.style.scrollBehavior = 'smooth';
+            });
+            slider.addEventListener('mousemove', (e) => {
+                if(!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 1.5; // Multiplicador de velocidad de scroll
+                slider.scrollLeft = scrollLeft - walk;
+            });
         }
 
         async function procesarConfirmacion() {
@@ -386,28 +390,6 @@
         function toggleMusic() {
             if (audio.paused) { audio.play(); musicText.innerText = "PAUSAR"; }
             else { audio.pause(); musicText.innerText = "REANUDAR"; }
-        }
-
-        function crearMariposaExplosion() {
-            const img = document.createElement('img');
-            img.src = 'assets/mariposa.png';
-            img.className = 'butterfly-img';
-            img.style.position = 'fixed'; 
-            img.style.left = '50%'; img.style.top = '50%';
-            img.style.zIndex = '120';
-            img.style.width = (Math.random() * 20 + 35) + 'px';
-            document.body.appendChild(img);
-            
-            const destX = (Math.random() - 0.5) * window.innerWidth * 1.5;
-            const destY = -(Math.random() * window.innerHeight + 300);
-
-            img.animate([
-                { transform: 'translate(-50%, -50%) scale(0) rotate(0deg)', opacity: 0 },
-                { opacity: 1, offset: 0.1 },
-                { transform: `translate(${destX}px, ${destY}px) scale(1) rotate(${Math.random()*720}deg)`, opacity: 0 }
-            ], { duration: 3000, easing: 'ease-out', fill: 'forwards' });
-            
-            setTimeout(() => img.remove(), 3500);
         }
     </script>
 </body>
