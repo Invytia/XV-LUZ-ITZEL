@@ -353,7 +353,7 @@
             try {
                 await fetch(URL_SCRIPT, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ tipo: 'confirmacion', nombre, asistencia }) });
                 const msg = `¡Hola! Confirmo mi asistencia a los XV de Luz Itzel: ${nombre}. Estado: ${asistencia}`;
-                window.open(`https://wa.me/525539994414?text=${encodeURIComponent(msg)}`, '_blank');
+                window.open(`https://wa.me/527441644801?text=${encodeURIComponent(msg)}`, '_blank');
                 btn.innerText = "¡REGISTRADO!";
             } catch (e) { alert("Error al conectar"); btn.innerText = "REINTENTAR"; }
         }
